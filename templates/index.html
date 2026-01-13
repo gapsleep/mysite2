@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отель HOTELKA - Главная</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        html {
+            scroll-padding-top: 90px;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding-top: 80px;
+            overflow-x: hidden;
+            position: relative;
+            top: 0;
+            left: 0;
+        }
+        
+        /* Хеддер */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            z-index: 1000;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+        
+        .logo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(52, 152, 219, 0.4);
+            background: linear-gradient(135deg, #2980b9, #1c5a7a);
+        }
+        
+        .logo-text {
+            font-size: 14px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .hotel-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            font-weight: 500;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            font-family: adamina;
+        }
+        
+        .account-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .account-btn {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #2c3e50;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .account-btn:hover {
+            background: #3498db;
+            border-color: #3498db;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .account-text {
+            font-size: 14px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            position: relative;
+            top: 0;
+        }
+        
+        #top {
+            scroll-margin-top: 90px;
+        }
+        
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .welcome-title {
+            font-size: 48px;
+            color: #35502c;
+            margin-bottom: 20px;
+            font-weight: 800;
+            background: #3498db;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: fadeIn 1s ease-in-out;
+            font-family: adamina;
+        }
+        
+        .welcome-subtitle {
+            font-size: 20px;
+            color: #7f8c8d;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+        
+        .hotel-main {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 60px;
+            align-items: center;
+            background: rgb(255, 255, 255);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.8s ease-out;
+        }
+        
+        .hotel-image {
+            flex: 1;
+            min-height: 350px;
+            background: url('/static/img/main_view.png') no-repeat center center;
+            background-size: cover;
+        }
+        
+        .hotel-info {
+            flex: 1;
+            padding: 40px;
+        }
+        
+        .hotel-info-title {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hotel-info-text {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin-top: 25px;
+        }
+        
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: #2c3e50;
+        }
+        
+        .features-list i {
+            color: #3498db;
+            width: 20px;
+        }
+        
+        .rooms-section {
+            margin-bottom: 60px;
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+        
+        .room-block {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        .room-block:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+        
+        .room-block:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+        
+        .room-block:nth-child(3) {
+            animation-delay: 0.5s;
+        }
+        
+        .room-block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .room-image {
+            flex: 1;
+            min-height: 300px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .room-economy .room-image {
+            background: url('/static/img/econom_room.jpg') no-repeat center center;
+            background-size: cover;
+        }
+        
+        .room-junior .room-image {
+            background: url('/static/img/junior_room.jpg') no-repeat center center;
+            background-size: cover;
+        }
+        
+        .room-lux .room-image {
+            background: url('/static/img/lux_room.jpg') no-repeat center center;
+            background-size: cover;
+        }
+        
+        .room-content {
+            flex: 1.5;
+            padding: 40px;
+        }
+        
+        .room-title {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .room-price {
+            font-size: 24px;
+            color: #e74c3c;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .room-price span {
+            font-size: 16px;
+            color: #7f8c8d;
+            font-weight: normal;
+        }
+        
+        .room-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .feature-item {
+            background: #f8f9fa;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .feature-item i {
+            color: #3498db;
+        }
+        
+        .room-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        /* ИЗМЕНЕНИЕ: Делаем кнопки-ссылки */
+        .book-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .book-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(231, 76, 60, 0.3);
+            background: linear-gradient(135deg, #c0392b, #a93226);
+        }
+        
+        /* Стиль для ссылок-кнопок */
+        a.book-btn {
+            text-decoration: none;
+        }
+        
+        .map-section {
+            width: 100%;
+            margin-top: 60px;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .map-title {
+            text-align: center;
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .map-title i {
+            color: #e74c3c;
+        }
+        
+        .map-address {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            max-width: 300px;
+        }
+        
+        .address-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .address-text {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.4;
+        }
+        
+        .address-icon {
+            color: #e74c3c;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .scroll-top-btn.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        @media (max-width: 992px) {
+            .hotel-main,
+            .room-block {
+                flex-direction: column;
+            }
+            
+            .hotel-image,
+            .room-image {
+                min-height: 250px;
+                width: 100%;
+            }
+            
+            .welcome-title {
+                font-size: 36px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            .header {
+                height: 70px;
+                padding: 0 15px;
+            }
+            
+            .logo-btn, .account-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+            
+            .hotel-title {
+                font-size: 22px;
+            }
+            
+            .logo-text, .account-text {
+                display: none;
+            }
+            
+            .welcome-section {
+                padding: 30px 15px;
+            }
+            
+            .welcome-title {
+                font-size: 28px;
+            }
+            
+            .welcome-subtitle {
+                font-size: 16px;
+            }
+            
+            .hotel-info,
+            .room-content {
+                padding: 25px;
+            }
+            
+            .map-address {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 15px;
+                max-width: 100%;
+            }
+            
+            .scroll-top-btn {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .room-features {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .feature-item {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        .page-start-focus {
+            position: absolute;
+            top: -100px;
+            left: 0;
+            height: 1px;
+            width: 1px;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-start-focus" tabindex="-1" autofocus></div>
+    
+    <!-- Хеддер -->
+    <header class="header">
+        <div class="logo-container">
+            <button class="logo-btn" onclick="scrollToTop()" aria-label="Перейти наверх">
+                <i class="fas fa-hotel"></i>
+            </button>
+            <span class="logo-text">Главная</span>
+        </div>
+        
+        <div class="hotel-title">HOTELKA</div>
+        
+        <div class="account-container">
+            <span class="account-text">Личный кабинет</span>
+            <button class="account-btn" onclick="openAccount()" aria-label="Открыть личный кабинет">
+                <i class="fas fa-user-circle"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Кнопка "Наверх" -->
+    <button class="scroll-top-btn" onclick="scrollToTop()" aria-label="Прокрутить наверх">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    
+    <!-- Основной контент -->
+    <div class="main-content" id="top">
+        <section class="welcome-section">
+            <h1 class="welcome-title">Добро пожаловать в HOTELKA</h1>
+            <p class="welcome-subtitle">Роскошный отель в самом сердце города, где комфорт встречается с элегантностью. 
+                Мы создаем идеальные условия для вашего отдыха и деловых поездок.</p>
+        </section>
+        
+        <section class="hotel-main">
+            <div class="hotel-image"></div>
+            <div class="hotel-info">
+                <h2 class="hotel-info-title">Об отеле HOTELKA</h2>
+                <p class="hotel-info-text">Современный 4-звездочный отель, расположенный в историческом центре города. 
+                    Мы предлагаем комфортабельные номера, высокий уровень сервиса и все необходимое для идеального пребывания.</p>
+                <p class="hotel-info-text">Наш отель идеально подходит как для деловых поездок, так и для отдыха всей семьей. 
+                    Мы гарантируем незабываемые впечатления и безупречный сервис.</p>
+                
+                <ul class="features-list">
+                    <li><i class="fas fa-wifi"></i> Бесплатный высокоскоростной Wi-Fi</li>
+                    <li><i class="fas fa-utensils"></i> Ресторан с местной кухней</li>
+                    <li><i class="fas fa-spa"></i> Спа-центр и фитнес-зал</li>
+                    <li><i class="fas fa-car"></i> Парковка для гостей</li>
+                    <li><i class="fas fa-concierge-bell"></i> Круглосуточное обслуживание</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- ВАЖНОЕ ИЗМЕНЕНИЕ: Меняем кнопки на ссылки с правильными путями -->
+        <section class="rooms-section">
+            <h2 class="section-title">Доступные номера</h2>
+            
+            <!-- Номер Эконом -->
+            <div class="room-block room-economy">
+                <div class="room-image"></div>
+                <div class="room-content">
+                    <h3 class="room-title">Номер Эконом</h3>
+                    <div class="room-price">2 500 ₽ <span>за ночь</span></div>
+                    
+                    <div class="room-features">
+                        <div class="feature-item">
+                            <i class="fas fa-user"></i> 1-2 человека
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-bed"></i> Двуспальная кровать
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-bath"></i> Душ
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-tv"></i> Телевизор
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-wifi"></i> Wi-Fi
+                        </div>
+                    </div>
+                    
+                    <p class="room-description">Уютный номер с современным дизайном, идеально подходящий для короткого пребывания. 
+                        Все необходимое для комфортного отдыха по доступной цене.</p>
+                    
+                    <!-- ИЗМЕНЕНИЕ: Простая ссылка на Flask роут -->
+                    <a href="/econom_room" class="book-btn">
+                        <i class="fas fa-check-circle"></i>Забронировать
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Номер Джуниор -->
+            <div class="room-block room-junior">
+                <div class="room-image"></div>
+                <div class="room-content">
+                    <h3 class="room-title">Номер Джуниор</h3>
+                    <div class="room-price">4 200 ₽ <span>за ночь</span></div>
+                    
+                    <div class="room-features">
+                        <div class="feature-item">
+                            <i class="fas fa-user"></i> 1-2 человека
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-bed"></i> Двуспальная кровать
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-bath"></i> Ванна
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-coffee"></i> Чайник/кофе
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-wifi"></i> Wi-Fi
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-snowflake"></i> Кондиционер
+                        </div>
+                    </div>
+                    
+                    <p class="room-description">Просторный номер с рабочей зоной и улучшенной планировкой. Идеальный выбор для деловой поездки 
+                        или романтического отдыха.</p>
+                    
+                    <!-- ИЗМЕНЕНИЕ: Простая ссылка на Flask роут -->
+                    <a href="/junior_room" class="book-btn">
+                        <i class="fas fa-check-circle"></i>Забронировать
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Номер Люкс -->
+            <div class="room-block room-lux">
+                <div class="room-image"></div>
+                <div class="room-content">
+                    <h3 class="room-title">Номер Люкс</h3>
+                    <div class="room-price">7 800 ₽ <span>за ночь</span></div>
+                    
+                    <div class="room-features">
+                        <div class="feature-item">
+                            <i class="fas fa-user"></i> 2-3 человека
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-bed"></i> Двуспальная кровать + диван
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-bath"></i> Ванна
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-utensils"></i> Мини-бар
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-wifi"></i> Wi-Fi
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-snowflake"></i> Кондиционер
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-tv"></i> Панорамный телевизор
+                        </div>
+                    </div>
+                    
+                    <p class="room-description">Роскошный номер с панорамными окнами, отдельной гостиной зоной и премиальными удобствами. 
+                        Максимальный комфорт для особых случаев.</p>
+                    
+                    <!-- ИЗМЕНЕНИЕ: Простая ссылка на Flask роут -->
+                    <a href="/lux_room" class="book-btn">
+                        <i class="fas fa-check-circle"></i>Забронировать
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="map-section">
+            <h2 class="map-title"><i class="fas fa-map-marker-alt"></i>Как нас найти</h2>
+            
+            <div class="map-container">
+                <div class="map-address">
+                    <div class="address-title">
+                        <i class="fas fa-hotel address-icon"></i>
+                        Адрес отеля:
+                    </div>
+                    <div class="address-text">
+                        г. Казань, ул. Дзержинского, 13<br>
+                        <small style="color: #7f8c8d;">Рядом с парком и транспортной развязкой</small>
+                    </div>
+                </div>
+                
+                <div data-id="yandex-map" style="width: 100%; height: 100%;"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=0fb882b1-cf85-4b58-8cc1-200d38944815&lang=ru_RU" type="text/javascript"></script>
+    
+    <script>
+        // СИЛЬНЫЙ СБРОС ПРОКРУТКИ
+        (function() {
+            if (window.location.hash) {
+                history.replaceState(null, null, window.location.pathname + window.location.search);
+            }
+            
+            window.scrollTo(0, 0);
+            
+            window.addEventListener('scroll', function preventAutoScroll(e) {
+                if (window.scrollY > 0) {
+                    window.scrollTo(0, 0);
+                }
+                setTimeout(() => {
+                    window.removeEventListener('scroll', preventAutoScroll);
+                }, 100);
+            });
+            
+            document.addEventListener('DOMContentLoaded', function() {
+                document.querySelector('.page-start-focus').focus();
+                window.scrollTo(0, 0);
+                
+                setTimeout(() => window.scrollTo(0, 0), 10);
+                setTimeout(() => window.scrollTo(0, 0), 100);
+                setTimeout(() => window.scrollTo(0, 0), 500);
+            });
+            
+            window.addEventListener('load', function() {
+                window.scrollTo(0, 0);
+                document.querySelector('.page-start-focus').focus();
+            });
+        })();
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        window.addEventListener('scroll', function() {
+            const scrollBtn = document.querySelector('.scroll-top-btn');
+            if (window.scrollY > 300) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+        
+        function goToHome() {
+            scrollToTop();
+        }
+        
+        function openAccount() {
+            alert('В разработке :)');
+        }
+        
+        // ИЗМЕНЕНИЕ: Убрали старую функцию goToBooking, так как теперь используем простые ссылки
+        
+        function initMap() {
+            if (typeof ymaps === 'undefined') {
+                document.querySelector('[data-id="yandex-map"]').innerHTML = `
+                    <div style="width:100%;height:100%;background:#eee;display:flex;align-items:center;justify-content:center;color:#666;">
+                        <div style="text-align:center;">
+                            <i class="fas fa-map" style="font-size:48px;margin-bottom:15px;color:#3498db;"></i>
+                            <p>Отель HOTELKA на карте</p>
+                            <p><small>г. Казань, ул. Дзержинского, 13</small></p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            const hotelCoordinates = [55.796127, 49.106414];
+            
+            const map = new ymaps.Map(document.querySelector('[data-id="yandex-map"]'), {
+                center: hotelCoordinates,
+                zoom: 16,
+                controls: ['zoomControl', 'fullscreenControl']
+            });
+            
+            const hotelPlacemark = new ymaps.Placemark(hotelCoordinates, {
+                balloonContent: `
+                    <div style="padding:10px;">
+                        <strong>Отель "HOTELKA"</strong><br>
+                        г. Казань, ул. Дзержинского, 13<br>
+                        <em>Роскошный отель в центре города</em>
+                    </div>
+                `,
+                hintContent: 'Отель HOTELKA'
+            }, {
+                iconLayout: 'default#image',
+                iconImageHref: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/svgs/solid/hotel.svg',
+                iconImageSize: [40, 40],
+                iconImageOffset: [-20, -40]
+            });
+            
+            map.geoObjects.add(hotelPlacemark);
+            
+            map.controls.add('routePanelControl', {
+                float: 'right'
+            });
+            
+            const routePanelControl = map.controls.get('routePanelControl');
+            routePanelControl.routePanel.state.set({
+                from: '',
+                to: 'г. Казань, ул. Дзержинского, 13',
+                type: 'auto'
+            });
+        }
+        
+        if (typeof ymaps !== 'undefined') {
+            ymaps.ready(initMap);
+        } else {
+            setTimeout(() => {
+                if (typeof ymaps !== 'undefined') {
+                    ymaps.ready(initMap);
+                } else {
+                    initMap();
+                }
+            }, 2000);
+        }
+        
+        window.onhashchange = function() {
+            if (window.location.hash) {
+                history.replaceState(null, null, window.location.pathname + window.location.search);
+                scrollToTop();
+            }
+        }
+    </script>
+    
+    <noscript>
+        <style>
+            .map-container {
+                position: relative;
+            }
+            
+            [data-id="yandex-map"] {
+                background: #eee url('https://static-maps.yandex.ru/1.x/?ll=49.106414,55.796127&z=16&l=map&pt=49.106414,55.796127,pm2rdm&size=650,400') no-repeat center;
+                background-size: cover;
+            }
+        </style>
+    </noscript>
+</body>
+</html>

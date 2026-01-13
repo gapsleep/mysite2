@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Номер "Люкс" - Бронирование</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        /* СБРОС ПРОКРУТКИ */
+        html, body {
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding-top: 80px; /* Отступ для фиксированного хедера */
+            max-width: 1200px;
+            margin: 0 auto;
+            /* ГАРАНТИРУЕМ, ЧТО СТРАНИЦА НАЧИНАЕТСЯ СВЕРХУ */
+            position: relative;
+            top: 0;
+        }
+        
+        /* Хеддер */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            z-index: 1000;
+        }
+        
+        /* Логотип слева */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+        
+        .logo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(52, 152, 219, 0.4);
+            background: linear-gradient(135deg, #2980b9, #1c5a7a);
+        }
+        
+        .logo-text {
+            font-size: 14px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        /* Название отеля по центру */
+        .hotel-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+        
+        /* Кнопка личного кабинета справа */
+        .account-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .account-btn {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #2c3e50;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .account-btn:hover {
+            background: #3498db;
+            border-color: #3498db;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .account-text {
+            font-size: 14px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        /* Основной контент */
+        .main-content {
+            padding: 30px 20px;
+            /* ЯВНОЕ ПОЗИЦИОНИРОВАНИЕ */
+            position: relative;
+            top: 0;
+            left: 0;
+        }
+        
+        /* Заголовок номера */
+        .room-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+        
+        .room-title {
+            font-size: 36px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .room-subtitle {
+            font-size: 18px;
+            color: #7f8c8d;
+        }
+        
+        /* Цена за ночь */
+        .room-price-info {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .price-title {
+            font-size: 18px;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+        
+        .price-value {
+            font-size: 28px;
+            color: #e74c3c;
+            font-weight: 700;
+        }
+        
+        .price-note {
+            font-size: 14px;
+            color: #95a5a6;
+            margin-top: 5px;
+        }
+        
+        /* Слайдер */
+        .slider-container {
+            width: 100%;
+            height: 400px;
+            margin: 0 auto 40px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .slider {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .slide {
+            width: 33.333%;
+            height: 100%;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        /* Изображения слайдов */
+        .slide-1 { 
+            background: url('img/lux_room.jpg') no-repeat center center; 
+            background-size: cover;
+            background-size: 80%;
+        }
+        
+        .slide-2 { 
+            background: url('img/lux02.jpg') no-repeat center center; 
+            background-size: cover;
+            background-size: 80%;
+        }
+        
+        .slide-3 { 
+            background: url('img/lux03.jpg') no-repeat center center; 
+            background-size: cover;
+            background-size: 80%;
+        }
+        
+        .slide::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+        }
+        
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+        
+        .dot:hover, .dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+        
+        /* Кнопки навигации слайдера */
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+        
+        .slider-nav-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        
+        .slider-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.1);
+        }
+        
+        .slider-nav-btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* Декоративные элементы для слайдов */
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            padding: 30px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            pointer-events: none; /* Чтобы клики проходили через этот слой к слайду */
+        }
+        
+        .slide-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .slide-desc {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        /* Модальное окно для полноразмерного изображения */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            animation: zoomIn 0.3s ease;
+        }
+        
+        @keyframes zoomIn {
+            from {transform: scale(0.8); opacity: 0;}
+            to {transform: scale(1); opacity: 1;}
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+            z-index: 2001;
+        }
+        
+        .close-btn:hover {
+            color: #e74c3c;
+        }
+        
+        #modalCaption {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 18px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .modal-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        
+        .modal-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Блок бронирования */
+        .booking-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .booking-block {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .booking-block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .block-title {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .block-title i {
+            color: #3498db;
+        }
+        
+        .date-input {
+            width: 100%;
+            height: 50px;
+            padding: 0 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #333;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .date-input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .date-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .date-group {
+            flex: 1;
+        }
+        
+        .date-label {
+            display: block;
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+        
+        /* Блок с итоговой информацией */
+        .booking-summary {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .summary-title {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .summary-label {
+            font-size: 16px;
+            color: #7f8c8d;
+        }
+        
+        .summary-value {
+            font-size: 16px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #3498db;
+        }
+        
+        .total-label {
+            font-size: 20px;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+        
+        .total-value {
+            font-size: 24px;
+            color: #e74c3c;
+            font-weight: 700;
+        }
+        
+        .nights-info {
+            text-align: center;
+            font-size: 14px;
+            color: #3498db;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        
+        /* Счетчик гостей */
+        .guest-counter {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .counter-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: #3498db;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        
+        .counter-btn:hover {
+            background: #2980b9;
+        }
+        
+        .counter-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        .counter-display {
+            width: 60px;
+            text-align: center;
+        }
+        
+        .counter-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+            line-height: 1;
+        }
+        
+        .counter-label {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-top: 3px;
+        }
+        
+        /* Кнопка бронирования */
+        .book-btn {
+            width: 100%;
+            height: 60px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .book-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(231, 76, 60, 0.3);
+            background: linear-gradient(135deg, #c0392b, #a93226);
+        }
+        
+        .book-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .book-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* Отзывы */
+        .reviews-title {
+            text-align: center;
+            font-size: 28px;
+            color: #2c3e50;
+            margin: 40px 0 20px;
+            font-weight: 700;
+        }
+        
+        .reviews-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .review-block {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #3498db;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .review-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .review-date {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        .review-stars {
+            color: #f1c40f;
+            margin-bottom: 15px;
+        }
+        
+        .review-text {
+            color: #555;
+            font-style: italic;
+            line-height: 1.5;
+        }
+        
+        /* Яндекс.Карта */
+        .map-container {
+            width: 100%;
+            height: 400px;
+            margin: 50px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: #e74c3c;
+        }
+        
+        .map-address {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            max-width: 300px;
+        }
+        
+        .address-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .address-text {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.4;
+        }
+        
+        .address-icon {
+            color: #e74c3c;
+        }
+        
+        /* Кнопка оставить отзыв */
+        .add-review-container {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .add-review-btn {
+            padding: 15px 40px;
+            border: 2px solid #3498db;
+            border-radius: 10px;
+            background: white;
+            color: #3498db;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .add-review-btn:hover {
+            background: #3498db;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.2);
+        }
+        
+        /* ИСПРАВЛЕНИЕ: Заменяем "=" на ":" */
+        .slide-indicator {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 14px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 10px;
+            border-radius: 15px;
+            z-index: 10;
+        }
+        
+        /* Сообщение об ошибке */
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            text-align: center;
+            min-height: 20px;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            .header {
+                height: 70px;
+                padding: 0 15px;
+            }
+            
+            .logo-btn, .account-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+            
+            .hotel-title {
+                font-size: 22px;
+            }
+            
+            .logo-text, .account-text {
+                display: none;
+            }
+            
+            .booking-container, .reviews-container {
+                flex-direction: column;
+            }
+            
+            .slider-container, .map-container {
+                height: 300px;
+            }
+            
+            .room-title {
+                font-size: 28px;
+            }
+            
+            .map-address {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 15px;
+                max-width: 100%;
+            }
+            
+            .modal-controls {
+                bottom: 10px;
+                right: 10px;
+            }
+            
+            .modal-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            
+            .slider-nav-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 16px;
+            }
+            
+            .slide-title {
+                font-size: 22px;
+            }
+            
+            .slide-desc {
+                font-size: 14px;
+            }
+            
+            .date-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+        
+        /* СКРЫТЫЙ ЭЛЕМЕНТ ДЛЯ ФОКУСА В НАЧАЛЕ */
+        .page-top-focus {
+            position: absolute;
+            top: -100px;
+            left: 0;
+            height: 1px;
+            width: 1px;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- СКРЫТЫЙ ЭЛЕМЕНТ ДЛЯ ФОКУСА -->
+    <div class="page-top-focus" tabindex="-1"></div>
+    
+    <!-- Хеддер -->
+    <header class="header">
+        <!-- Логотип слева -->
+        <div class="logo-container">
+            <button class="logo-btn" onclick="goToHome()" aria-label="Перейти на главную страницу">
+                <i class="fas fa-hotel"></i>
+            </button>
+            <span class="logo-text">Главная</span>
+        </div>
+        
+        <!-- Название отеля по центру -->
+        <div class="hotel-title">HOTELKA</div>
+        
+        <!-- Личный кабинет справа -->
+        <div class="account-container">
+            <span class="account-text">Личный кабинет</span>
+            <button class="account-btn" onclick="openAccount()" aria-label="Открыть личный кабинет">
+                <i class="fas fa-user-circle"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Модальное окно для полноразмерного изображения -->
+    <div id="imageModal" class="modal">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div id="modalCaption"></div>
+        <div class="modal-controls">
+            <button class="modal-btn" onclick="prevImage()"><i class="fas fa-chevron-left"></i></button>
+            <button class="modal-btn" onclick="nextImage()"><i class="fas fa-chevron-right"></i></button>
+            <button class="modal-btn" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+    
+    <!-- Основной контент -->
+    <div class="main-content">
+        <!-- Заголовок номера -->
+        <div class="room-header">
+            <h1 class="room-title">Люкс</h1>
+            <p class="room-subtitle">Роскошный номер с панорамными окнами</p>
+        </div>
+        
+        <!-- Цена за ночь -->
+        <div class="room-price-info">
+            <div class="price-title">Цена за ночь</div>
+            <div class="price-value">7 800 ₽</div>
+        </div>
+        
+        <!-- Слайдер с фотографиями -->
+        <div class="slider-container">
+            <!-- Кнопки навигации -->
+            <div class="slider-nav">
+                <button class="slider-nav-btn" onclick="prevSliderSlide()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-nav-btn" onclick="nextSliderSlide()">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Индикатор текущего слайда -->
+            <div class="slide-indicator" id="slideIndicator">1 / 3</div>
+            
+            <div class="slider" id="imageSlider">
+                <!-- Слайд 1 - кликабельный -->
+                <div class="slide slide-1" onclick="openFullImage(0)">
+                    <div class="slide-content">
+                        <h3 class="slide-title">Уютный интерьер</h3>
+                        <p class="slide-desc">Современный дизайн и комфортная мебель</p>
+                    </div>
+                </div>
+                
+                <!-- Слайд 2 - кликабельный -->
+                <div class="slide slide-2" onclick="openFullImage(1)">
+                    <div class="slide-content">
+                        <h3 class="slide-title">Собственная ванная</h3>
+                        <p class="slide-desc">Чистота и все необходимые принадлежности</p>
+                    </div>
+                </div>
+                
+                <!-- Слайд 3 - кликабельный -->
+                <div class="slide slide-3" onclick="openFullImage(2)">
+                    <div class="slide-content">
+                        <h3 class="slide-title">Место для отдыха</h3>
+                        <p class="slide-desc">Отдельное место, где можно отдохнуть</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Точки для навигации -->
+            <div class="slider-dots">
+                <div class="dot active" onclick="goToSliderSlide(0)"></div>
+                <div class="dot" onclick="goToSliderSlide(1)"></div>
+                <div class="dot" onclick="goToSliderSlide(2)"></div>
+            </div>
+        </div>
+        
+        <!-- Итоговая информация о бронировании -->
+        <div class="booking-summary" id="bookingSummary">
+            <h3 class="summary-title">Информация о бронировании</h3>
+            <div class="summary-item">
+                <span class="summary-label">Количество ночей:</span>
+                <span class="summary-value" id="nightsCount">0</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Цена за ночь:</span>
+                <span class="summary-value">7 800 ₽</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Количество гостей:</span>
+                <span class="summary-value" id="summaryGuests">1</span>
+            </div>
+            <div class="summary-total">
+                <span class="total-label">Итого:</span>
+                <span class="total-value" id="totalPrice">0 ₽</span>
+            </div>
+            <div class="nights-info" id="nightsInfo">Выберите даты заезда и отъезда</div>
+        </div>
+        
+        <!-- Блок бронирования -->
+        <div class="booking-container">
+            <!-- Даты заезда и отъезда -->
+            <div class="booking-block">
+                <h3 class="block-title"><i class="fas fa-calendar-alt"></i>Даты проживания</h3>
+                
+                <div class="date-row">
+                    <div class="date-group">
+                        <label class="date-label">Дата заезда</label>
+                        <input type="date" class="date-input" id="checkinDate">
+                    </div>
+                    <div class="date-group">
+                        <label class="date-label">Дата отъезда</label>
+                        <input type="date" class="date-input" id="checkoutDate">
+                    </div>
+                </div>
+                
+                <div class="error-message" id="dateError"></div>
+            </div>
+            
+            <!-- Количество гостей -->
+            <div class="booking-block">
+                <h3 class="block-title"><i class="fas fa-users"></i>Количество гостей</h3>
+                <div class="guest-counter">
+                    <button class="counter-btn" id="decreaseBtn">-</button>
+                    
+                    <div class="counter-display">
+                        <div class="counter-value" id="guestCount">1</div>
+                        <div class="counter-label" id="guestLabel">гость</div>
+                    </div>
+                    
+                    <button class="counter-btn" id="increaseBtn">+</button>
+                </div>
+            </div>
+            
+            <!-- Кнопка бронирования -->
+            <div class="booking-block">
+                <h3 class="block-title"><i class="fas fa-key"></i>Бронирование</h3>
+                <button class="book-btn" id="bookButton" onclick="bookRoom()" disabled>
+                    <i class="fas fa-check-circle"></i>Забронировать
+                </button>
+                <div class="error-message" id="bookingError"></div>
+            </div>
+        </div>
+        
+        <!-- Отзывы -->
+        <h2 class="reviews-title">Отзывы гостей</h2>
+        
+        <div class="reviews-container">
+            <!-- Отзыв 1 -->
+            <div class="review-block">
+                <div class="review-header">
+                    <div class="review-avatar">АИ</div>
+                    <div>
+                        <div class="review-name">Анна Иванова</div>
+                        <div class="review-date">15.03.2023</div>
+                    </div>
+                </div>
+                <div class="review-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">Отличный номер за свои деньги! Все чисто, уютно, персонал вежливый. Обязательно вернусь снова.</p>
+            </div>
+            
+            <!-- Отзыв 2 -->
+            <div class="review-block">
+                <div class="review-header">
+                    <div class="review-avatar">ПС</div>
+                    <div>
+                        <div class="review-name">Петр Сидоров</div>
+                        <div class="review-date">22.02.2023</div>
+                    </div>
+                </div>
+                <div class="review-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="review-text">Хорошее соотношение цены и качества. Номер небольшой, но для одного человека более чем достаточно.</p>
+            </div>
+            
+            <!-- Отзыв 3 -->
+            <div class="review-block">
+                <div class="review-header">
+                    <div class="review-avatar">МК</div>
+                    <div>
+                        <div class="review-name">Мария Козлова</div>
+                        <div class="review-date">10.01.2023</div>
+                    </div>
+                </div>
+                <div class="review-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                </div>
+                <p class="review-text">Номер соответствует описанию. Не хватало только чайника в номере, но в целом все понравилось.</p>
+            </div>
+        </div>
+        
+        <!-- Кнопка оставить отзыв -->
+        <div class="add-review-container">
+            <button class="add-review-btn" onclick="addReview()">
+                <i class="fas fa-edit"></i>Оставить отзыв
+            </button>
+        </div>
+        
+        <!-- Яндекс.Карта -->
+        <h2 class="section-title"><i class="fas fa-map-marker-alt"></i>Как нас найти</h2>
+        
+        <div class="map-container">
+            <!-- Адрес отеля -->
+            <div class="map-address">
+                <div class="address-title">
+                    <i class="fas fa-hotel address-icon"></i>
+                    Адрес отеля:
+                </div>
+                <div class="address-text">
+                    г. Казань, ул. Дзержинского, 13<br>
+                    <small style="color: #7f8c8d;">Рядом с парком и транспортной развязкой</small>
+                </div>
+            </div>
+            
+            <!-- Контейнер для карты -->
+            <div class="yandex-map" style="width: 100%; height: 100%;"></div>
+        </div>
+    </div>
+
+    <!-- Яндекс.Карты API -->
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=0fb882b1-cf85-4b58-8cc1-200d38944815&lang=ru_RU" type="text/javascript"></script>
+    
+    <!-- Инлайн-скрипт для функциональности -->
+    <script>
+        // Глобальные переменные
+        let currentSliderIndex = 0;
+        let slideInterval;
+        const totalSlides = 3;
+        let currentImageIndex = 0;
+        const pricePerNight = 7800; // Цена за ночь
+        
+        const images = [
+            'img/lux_room.jpg',
+            'img/lux02.jpg',
+            'img/lux03.jpg'
+        ];
+        
+        const imageDescriptions = [
+            'Уютный интерьер номера Люкс - современный дизайн и комфортная мебель',
+            'Собственная ванная комната в номере Люкс - чистота и все необходимые принадлежности',
+            'Место для отдыха в номере Люкс - отдельное пространство для релаксации'
+        ];
+        
+        // Глобальные переменные для счетчика гостей
+        let guestCount, guestLabel, decreaseBtn, increaseBtn;
+        
+        // Функции для хедера
+        function goToHome() {
+            window.location.href = '/';
+        }
+        
+        function openAccount() {
+            alert('В разработке :)');
+        }
+        
+        // Функции для слайдера
+        function updateSlider() {
+            const slider = document.getElementById('imageSlider');
+            const dots = document.querySelectorAll('.dot');
+            const indicator = document.getElementById('slideIndicator');
+            
+            slider.style.transform = `translateX(-${currentSliderIndex * 33.333}%)`;
+            
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSliderIndex);
+            });
+            
+            indicator.textContent = `${currentSliderIndex + 1} / ${totalSlides}`;
+        }
+        
+        function nextSliderSlide() {
+            currentSliderIndex = (currentSliderIndex + 1) % totalSlides;
+            updateSlider();
+            resetAutoSlide();
+        }
+        
+        function prevSliderSlide() {
+            currentSliderIndex = (currentSliderIndex - 1 + totalSlides) % totalSlides;
+            updateSlider();
+            resetAutoSlide();
+        }
+        
+        function goToSliderSlide(index) {
+            currentSliderIndex = index;
+            updateSlider();
+            resetAutoSlide();
+        }
+        
+        // Автоматическое пролистывание слайдера
+        function startAutoSlide() {
+            slideInterval = setInterval(() => {
+                nextSliderSlide();
+            }, 5000);
+        }
+        
+        function stopAutoSlide() {
+            clearInterval(slideInterval);
+        }
+        
+        function resetAutoSlide() {
+            stopAutoSlide();
+            startAutoSlide();
+        }
+        
+        // Функции для управления датами
+        function setMinDates() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            const dayAfterTomorrow = new Date(today);
+            
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            dayAfterTomorrow.setDate(dayAfterTomorrow.getDate() + 2);
+            
+            // Форматируем даты для input type="date"
+            const formatDate = (date) => {
+                return date.toISOString().split('T')[0];
+            };
+            
+            const checkinInput = document.getElementById('checkinDate');
+            const checkoutInput = document.getElementById('checkoutDate');
+            
+            checkinInput.min = formatDate(tomorrow);
+            checkoutInput.min = formatDate(dayAfterTomorrow);
+            
+            // Устанавливаем значения по умолчанию
+            checkinInput.value = formatDate(tomorrow);
+            checkoutInput.value = formatDate(dayAfterTomorrow);
+            
+            // Вызываем расчет сразу после установки дат
+            calculateBooking();
+        }
+        
+        // Расчет количества ночей и общей стоимости
+        function calculateBooking() {
+            const checkinDate = document.getElementById('checkinDate').value;
+            const checkoutDate = document.getElementById('checkoutDate').value;
+            const guests = parseInt(document.getElementById('guestCount').textContent);
+            const dateError = document.getElementById('dateError');
+            const nightsInfo = document.getElementById('nightsInfo');
+            const bookButton = document.getElementById('bookButton');
+            
+            // Сбрасываем ошибки
+            dateError.textContent = '';
+            
+            // Проверяем, что обе даты выбраны
+            if (!checkinDate || !checkoutDate) {
+                updateSummary(0, guests, 'Выберите обе даты');
+                bookButton.disabled = true;
+                return;
+            }
+            
+            // Преобразуем строки в объекты Date
+            const checkin = new Date(checkinDate);
+            const checkout = new Date(checkoutDate);
+            
+            // Проверяем, что дата отъезда позже даты заезда
+            if (checkout <= checkin) {
+                dateError.textContent = 'Дата отъезда должна быть позже даты заезда';
+                updateSummary(0, guests, 'Исправьте даты');
+                bookButton.disabled = true;
+                return;
+            }
+            
+            // Рассчитываем количество ночей
+            const timeDiff = checkout.getTime() - checkin.getTime();
+            const nights = Math.ceil(timeDiff / (1000 * 3600 * 24));
+            
+            // Проверяем минимальное количество ночей (минимум 1 ночь)
+            if (nights < 1) {
+                dateError.textContent = 'Минимальное бронирование - 1 ночь';
+                updateSummary(0, guests, 'Исправьте даты');
+                bookButton.disabled = true;
+                return;
+            }
+            
+            // Проверяем максимальное количество ночей (максимум 30 ночей)
+            if (nights > 30) {
+                dateError.textContent = 'Максимальное бронирование - 30 ночей';
+                updateSummary(nights, guests, 'Слишком долгое пребывание');
+                bookButton.disabled = true;
+                return;
+            }
+            
+            // Форматируем даты для отображения
+            const formatDisplayDate = (dateStr) => {
+                const date = new Date(dateStr);
+                return date.toLocaleDateString('ru-RU', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            };
+            
+            // Обновляем информацию о ночах
+            let nightsText;
+            if (nights === 1) {
+                nightsText = `${nights} ночь`;
+            } else if (nights > 1 && nights < 5) {
+                nightsText = `${nights} ночи`;
+            } else {
+                nightsText = `${nights} ночей`;
+            }
+            
+            nightsInfo.textContent = `${formatDisplayDate(checkinDate)} — ${formatDisplayDate(checkoutDate)} (${nightsText})`;
+            
+            // Обновляем итоговую информацию и активируем кнопку
+            updateSummary(nights, guests, '');
+            bookButton.disabled = false;
+        }
+        
+        // Обновление итоговой информации
+        function updateSummary(nights, guests, errorMessage) {
+            document.getElementById('nightsCount').textContent = nights;
+            document.getElementById('summaryGuests').textContent = guests;
+            
+            const totalPrice = nights * pricePerNight;
+            document.getElementById('totalPrice').textContent = totalPrice.toLocaleString('ru-RU') + ' ₽';
+            
+            const nightsInfo = document.getElementById('nightsInfo');
+            if (errorMessage) {
+                nightsInfo.textContent = errorMessage;
+                nightsInfo.style.color = '#e74c3c';
+            } else if (nights === 0) {
+                nightsInfo.textContent = 'Выберите даты заезда и отъезда';
+                nightsInfo.style.color = '#3498db';
+            } else {
+                nightsInfo.style.color = '#3498db';
+            }
+        }
+        
+        // Функции для счетчика гостей
+        function initGuestCounter() {
+            guestCount = document.getElementById('guestCount');
+            guestLabel = document.getElementById('guestLabel');
+            decreaseBtn = document.getElementById('decreaseBtn');
+            increaseBtn = document.getElementById('increaseBtn');
+            
+            decreaseBtn.addEventListener('click', () => {
+                updateGuestCounter(parseInt(guestCount.textContent) - 1);
+            });
+            
+            increaseBtn.addEventListener('click', () => {
+                updateGuestCounter(parseInt(guestCount.textContent) + 1);
+            });
+            
+            // Инициализируем начальное значение
+            updateGuestCounter(1);
+        }
+        
+        function updateGuestCounter(value) {
+            if (value < 1) value = 1;
+            if (value > 4) value = 4;
+            
+            guestCount.textContent = value;
+            
+            if (value === 1) guestLabel.textContent = 'гость';
+            else if (value > 1 && value < 5) guestLabel.textContent = 'гостя';
+            else guestLabel.textContent = 'гостей';
+            
+            decreaseBtn.disabled = value <= 1;
+            increaseBtn.disabled = value >= 4;
+            
+            guestCount.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                guestCount.style.transform = 'scale(1)';
+            }, 150);
+            
+            // Пересчитываем стоимость при изменении количества гостей
+            calculateBooking();
+        }
+        
+        // Функция для бронирования
+        function bookRoom() {
+            const checkinDate = document.getElementById('checkinDate').value;
+            const checkoutDate = document.getElementById('checkoutDate').value;
+            const guests = document.getElementById('guestCount').textContent;
+            const nights = parseInt(document.getElementById('nightsCount').textContent);
+            const totalPrice = document.getElementById('totalPrice').textContent.replace(/[^\d]/g, '');
+            const bookingError = document.getElementById('bookingError');
+            
+            console.log('Данные для бронирования:', { 
+                checkinDate, 
+                checkoutDate, 
+                guests, 
+                nights, 
+                totalPrice 
+            });
+            
+            if (!checkinDate || !checkoutDate) {
+                bookingError.textContent = 'Пожалуйста, выберите даты заезда и отъезда';
+                return;
+            }
+            
+            if (nights < 1) {
+                bookingError.textContent = 'Минимальное бронирование - 1 ночь';
+                return;
+            }
+            
+            // Определяем тип номера
+            let roomType = 'Люкс';
+            
+            // Собираем параметры для страницы подтверждения
+            const params = new URLSearchParams({
+                room: roomType,
+                checkin: checkinDate,
+                checkout: checkoutDate,
+                guests: guests,
+                nights: nights,
+                price: pricePerNight,
+                total: totalPrice
+            });
+            
+            console.log('Переход на:', `/confirm_booking?${params.toString()}`);
+            window.location.href = `/confirm_booking?${params.toString()}`;
+        }
+        
+        function addReview() {
+            alert('Спасибо за желание оставить отзыв о номере "Люкс" в отеле HOTELKA! Эта функция находится в разработке.');
+        }
+        
+        // Функции для модального окна изображений
+        function openFullImage(index) {
+            currentImageIndex = index;
+            
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const caption = document.getElementById('modalCaption');
+            
+            modalImg.src = images[currentImageIndex];
+            modalImg.alt = imageDescriptions[currentImageIndex];
+            caption.textContent = imageDescriptions[currentImageIndex];
+            
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            
+            currentSliderIndex = currentImageIndex;
+            updateSlider();
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+        
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+            updateModalImage();
+            
+            currentSliderIndex = currentImageIndex;
+            updateSlider();
+        }
+        
+        function prevImage() {
+            currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+            updateModalImage();
+            
+            currentSliderIndex = currentImageIndex;
+            updateSlider();
+        }
+        
+        function updateModalImage() {
+            const modalImg = document.getElementById('modalImage');
+            const caption = document.getElementById('modalCaption');
+            
+            modalImg.src = images[currentImageIndex];
+            modalImg.alt = imageDescriptions[currentImageIndex];
+            caption.textContent = imageDescriptions[currentImageIndex];
+            
+            modalImg.style.animation = 'none';
+            setTimeout(() => {
+                modalImg.style.animation = 'zoomIn 0.3s ease';
+            }, 10);
+        }
+        
+        // Инициализация Яндекс.Карт
+        function initMap() {
+            if (typeof ymaps === 'undefined') {
+                document.querySelector('.yandex-map').innerHTML = `
+                    <div style="width:100%;height:100%;background:#eee;display:flex;align-items:center;justify-content:center;color:#666;">
+                        <div style="text-align:center;">
+                            <i class="fas fa-map" style="font-size:48px;margin-bottom:15px;color:#3498db;"></i>
+                            <p>Отель HOTELKA на карте</p>
+                            <p><small>г. Казань, ул. Дзержинского, 13</small></p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            const hotelCoordinates = [55.796127, 49.106414];
+            
+            const map = new ymaps.Map(document.querySelector('.yandex-map'), {
+                center: hotelCoordinates,
+                zoom: 16,
+                controls: ['zoomControl', 'fullscreenControl']
+            });
+            
+            const hotelPlacemark = new ymaps.Placemark(hotelCoordinates, {
+                balloonContent: `
+                    <div style="padding:10px;">
+                        <strong>Отель "HOTELKA"</strong><br>
+                        Номер "Люкс"<br>
+                        г. Казань, ул. Дзержинского, 13<br>
+                        <em>Комфортабельные номера по доступным ценам</em>
+                    </div>
+                `,
+                hintContent: 'Отель HOTELKA'
+            }, {
+                iconLayout: 'default#image',
+                iconImageHref: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/svgs/solid/hotel.svg',
+                iconImageSize: [40, 40],
+                iconImageOffset: [-20, -40]
+            });
+            
+            map.geoObjects.add(hotelPlacemark);
+            
+            map.controls.add('routePanelControl', {
+                float: 'right'
+            });
+            
+            const routePanelControl = map.controls.get('routePanelControl');
+            routePanelControl.routePanel.state.set({
+                from: '',
+                to: 'г. Казань, ул. Дзержинского, 13',
+                type: 'auto'
+            });
+        }
+        
+        // ОЧЕНЬ ВАЖНО: Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Удаляем хеш из URL если он есть
+            if (window.location.hash) {
+                history.replaceState(null, null, ' ');
+            }
+            
+            // 2. Прокручиваем на самый верх
+            window.scrollTo(0, 0);
+            
+            // 3. Фокус на скрытый элемент в начале страницы
+            setTimeout(function() {
+                const focusElement = document.querySelector('.page-top-focus');
+                if (focusElement) focusElement.focus();
+                window.scrollTo(0, 0);
+            }, 10);
+            
+            // 4. Запускаем автослайдер
+            startAutoSlide();
+            
+            // 5. Устанавливаем минимальные даты
+            setMinDates();
+            
+            // 6. Инициализируем счетчик гостей
+            initGuestCounter();
+            
+            // 7. Инициализируем карту
+            if (typeof ymaps !== 'undefined') {
+                ymaps.ready(initMap);
+            } else {
+                setTimeout(initMap, 2000);
+            }
+            
+            // 8. Остановка автопрокрутки при наведении на слайдер
+            const sliderContainer = document.querySelector('.slider-container');
+            if (sliderContainer) {
+                sliderContainer.addEventListener('mouseenter', stopAutoSlide);
+                sliderContainer.addEventListener('mouseleave', startAutoSlide);
+            }
+            
+            // 9. Слушатели событий для дат
+            const checkinInput = document.getElementById('checkinDate');
+            const checkoutInput = document.getElementById('checkoutDate');
+            
+            if (checkinInput) {
+                checkinInput.addEventListener('change', function() {
+                    // Устанавливаем минимальную дату отъезда (день после заезда)
+                    if (this.value) {
+                        const nextDay = new Date(this.value);
+                        nextDay.setDate(nextDay.getDate() + 1);
+                        checkoutInput.min = nextDay.toISOString().split('T')[0];
+                        
+                        // Если текущая дата отъезда раньше новой минимальной, сбрасываем её
+                        if (checkoutInput.value && 
+                            new Date(checkoutInput.value) <= nextDay) {
+                            checkoutInput.value = nextDay.toISOString().split('T')[0];
+                        }
+                    }
+                    calculateBooking();
+                });
+            }
+            
+            if (checkoutInput) {
+                checkoutInput.addEventListener('change', calculateBooking);
+            }
+            
+            // 10. Закрытие модального окна по клику на фон и клавиши
+            const modal = document.getElementById('imageModal');
+            if (modal) {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        closeModal();
+                    }
+                });
+                
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' && modal.classList.contains('show')) {
+                        closeModal();
+                    }
+                    if (e.key === 'ArrowRight' && modal.classList.contains('show')) {
+                        nextImage();
+                    }
+                    if (e.key === 'ArrowLeft' && modal.classList.contains('show')) {
+                        prevImage();
+                    }
+                });
+            }
+            
+            // 11. Еще одна гарантия прокрутки
+            setTimeout(function() {
+                window.scrollTo(0, 0);
+            }, 100);
+        });
+        
+        // Также при полной загрузке страницы
+        window.addEventListener('load', function() {
+            window.scrollTo(0, 0);
+        });
+    </script>
+</body>
+</html>
